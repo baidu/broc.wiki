@@ -1,3 +1,4 @@
+Copyright 2015, Baidu.com, Inc.
 # 章节
 > Broc是什么
 <br/>

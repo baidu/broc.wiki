@@ -50,7 +50,7 @@ svn url = 域名/产品线目录/目录类型/模块名
 
 ###branch url
 svn url = 域名/产品线目录/目录类型/模块名/分支名
-分支命名格式："模块名_分支名_BRANCH", 分支名可以是任意字符串, "BRANCH"可通过[broc配置文件][1]中配置项svn_postfix_branch进行更改
+分支命名格式："模块名_分支名_BRANCH", 分支名可以是任意字符串, "BRANCH"可通过[broc配置文件][broc配置文件]中配置项svn_postfix_branch进行更改
 ```
 例子：https://svn.baidu.com/et/tools/branches/buildcloud/buildcloud_1-0-0_BRANCH
 域名 = https://svn.baidu.com
@@ -62,7 +62,7 @@ svn url = 域名/产品线目录/目录类型/模块名/分支名
 
 ###tag url
 SVN URL = 域名/产品线目录/目录类型/模块名/tag 名
-tag命名格式："模块名_版本号_PD_BL", "PD_BL"是PRODUCT_BASELINE的缩写，可以通过[broc配置文件][1]中配置项svn_postfix_tag进行更改。 
+tag命名格式："模块名_版本号_PD_BL", "PD_BL"是PRODUCT_BASELINE的缩写，可以通过[broc配置文件][broc配置文件]中配置项svn_postfix_tag进行更改。 
 **版本号的形式和位数不做限制，但是要求版本号能按照字典序进行大小比较。**
 ```
 例子：https://svn.baidu.com/et/tools/tags/buildcloud/buildcloud_1-0-0-0_PD_BL
@@ -366,11 +366,13 @@ CONFIGS("et/tools/ps@master@branch")
 CONFIGS("et/tools/ps@v1.0.0@tag")
 
 #开发相关
-##broc序列图
+##时序图
 
-##broc缓存依赖关系图
+##缓存依赖关系图
 ![broc缓存依赖关系图](dependent_relationship.jpg)
 
 
-[1]:broc配置文件
- 
+[broc配置文件]:https://github.com/baidu/broc/wiki/broc-tutorial#broc%E9%85%8D%E7%BD%AE
+[流程图]:***
+[时序图]:***
+[缓存依赖关系图]:***

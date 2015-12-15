@@ -580,7 +580,8 @@ STATIC_LIBRARY('protobuf-lite')
  
 ### **源代码完全该造成BROC方式(全改造)**
 此方式需要梳理protobuf的编译脚本，然后将其构建规则转换为BROC的方式，比较繁杂，此处不详细描述。
-备注：该方式中使用依赖模块编译后的执行文件生成源文件，然后再进行编译，broc目前还不支持这种情况。例如：先编译protobuf生成执行文件protoc，然后使用protoc处理proto文件生成pb.cc文件，然后再编译。
+
+**备注** 该方式中使用依赖模块编译后的执行文件生成源文件，然后再进行编译，broc目前还不支持这种情况。例如：先编译protobuf生成执行文件protoc，然后使用protoc处理proto文件生成pb.cc文件，然后再编译。
 
 [1]:https://en.wikipedia.org/wiki/Continuous_integration
 [2]:https://github.com/baidu/broc/wiki/broc-manual

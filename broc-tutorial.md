@@ -575,6 +575,6 @@ STATIC_LIBRARY('protobuf-lite')
 [BROC模板文件]:https://github.com/baidu/broc/wiki/broc-manual#%E6%A8%A1%E5%9D%97broc%E6%96%87%E4%BB%B6
 [17]:https://github.com/baidu/broc/wiki/broc-manual#%E5%A4%B4%E6%96%87%E4%BB%B6%E6%90%9C%E7%B4%A2%E8%B7%AF%E5%BE%84
 [18]:https://github.com/baidu/broc/wiki/broc-manual#%E4%BA%A7%E5%87%BA%E7%9B%AE%E5%BD%95
-[检出路径]：https://github.com/baidu/broc/wiki/broc-manual#%E6%A3%80%E5%87%BA%E7%9B%AE%E5%BD%95
+[检出路径]:https://github.com/baidu/broc/wiki/broc-manual#%E6%A3%80%E5%87%BA%E7%9B%AE%E5%BD%95
 
  

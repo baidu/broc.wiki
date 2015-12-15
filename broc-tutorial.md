@@ -68,8 +68,11 @@ broc的配置文件位于用户的$HOME目录下：~/.broc.rc，执行broc命令
 配置文件内容:
 > *[repo]
 > svn_repo_domain = https://svn.baidu.com
+<br/>
 > git_repo_domain = https://git.baidu.com
+<br/>
 > svn_postfix_branch = BRANCH
+<br/>
 > svn_postfix_tag = PD_BL*
 
 * svn_repo_domain     svn仓库域名

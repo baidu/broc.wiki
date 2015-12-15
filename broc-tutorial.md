@@ -67,6 +67,7 @@ TODO
 broc的配置文件位于用户的$HOME目录下：~/.broc.rc，执行broc命令，即可生成配置文件。
 配置文件内容:
 > *[repo]
+<br/>
 > svn_repo_domain = https://svn.baidu.com
 <br/>
 > git_repo_domain = https://git.baidu.com

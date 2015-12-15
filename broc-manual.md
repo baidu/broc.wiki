@@ -366,11 +366,10 @@ CONFIGS("et/tools/ps@master@branch")
 CONFIGS("et/tools/ps@v1.0.0@tag")
 
 #开发相关
+TODO 代码上传后增加文档连接
+##流程图
 ##时序图
-
 ##缓存依赖关系图
-![broc缓存依赖关系图](dependent_relationship.jpg)
-
 
 [broc配置文件]:https://github.com/baidu/broc/wiki/broc-tutorial#broc%E9%85%8D%E7%BD%AE
 [流程图]:***

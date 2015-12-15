@@ -63,6 +63,7 @@ Linux
 TODO
 
 ## broc配置
+<span id="broc配置文件"> </span>
 broc的配置文件位于用户的$HOME目录下：~/.broc.rc，执行broc命令，即可生成配置文件。
 配置文件内容:
 > *[repo]
@@ -141,7 +142,7 @@ broc将编译结果保存在工作空间的broc_out目录下，目录broc_out �
 broc要求代码必须在纳入SVN或Git的版本管理之下，并且本地的代码检出目录必须满足[检出路径][检出路径]的要求，详情例子参考[工作空间][9]
 
 * **BROC文件位置**
-BROC文件要放在代码的根目录下，详见[BROC文件][16]
+BROC文件要放在代码的根目录下，详见[BROC文件][BROC文件]
 
 * **工作空间**
 工作空间(workspace)是broc进程当前的工作目录，用**$WORKSPACE**表示工作空间目录的路径。
@@ -177,7 +178,7 @@ Available subcommands:
 ```
 
 #BROC文件模板
-执行broc scratch会在当前目录下生成BROC文件模板。
+执行broc scratch会在当前目录下生成[BROC文件模板][BROC模板文件]。
 ```
 #edit-mode: -*- python -*-
 #coding:utf-8
@@ -571,7 +572,7 @@ STATIC_LIBRARY('protobuf-lite')
 [13]:https://github.com/baidu/broc/wiki/broc-manual#%E4%BE%9D%E8%B5%96%E6%89%93%E5%B9%B3
 [14]:https://github.com/baidu/broc/wiki/broc-tag#%E7%BC%96%E8%AF%91%E5%99%A8%E7%9B%B8%E5%85%B3
 [15]:模块的SVN_URL_POSTFIX
-[16]:BROC文件
+[BROC模板文件]:https://github.com/baidu/broc/wiki/broc-manual#%E6%A8%A1%E5%9D%97broc%E6%96%87%E4%BB%B6
 [17]:https://github.com/baidu/broc/wiki/broc-manual#%E5%A4%B4%E6%96%87%E4%BB%B6%E6%90%9C%E7%B4%A2%E8%B7%AF%E5%BE%84
 [18]:https://github.com/baidu/broc/wiki/broc-manual#%E4%BA%A7%E5%87%BA%E7%9B%AE%E5%BD%95
 [检出路径]：https://github.com/baidu/broc/wiki/broc-manual#%E6%A3%80%E5%87%BA%E7%9B%AE%E5%BD%95

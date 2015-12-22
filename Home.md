@@ -103,7 +103,7 @@ broc安装完后，执行broc命令可以生成broc的配置文件，b配置文�
 <br/>
 > svn_repo_domain = https://svn.baidu.com
 <br/>
-> git_repo_domain = https://git.baidu.com
+> git_repo_domain = https://github.com
 <br/>
 > svn_postfix_branch = BRANCH
 <br/>

@@ -80,8 +80,15 @@ Linux
 * **svn**
 版本 >= 1.7
 
-## 代码下载
-TODO
+## 安装
+* **下载代码**
+git clone https://github.com/baidu/broc.git
+* **安装protobuf** 
+进入到tools目录下面执行sh install protobuf， protobuffer被安装在$HOME/protobuf目录下
+* **处理proto文件** 
+进入到tools目录下面执行sh install proto, 生成broc自用的py文件
+* **设置PATH**
+将broc的client目录设置到PATH中， 例如：export PATH=$HOME/broc/client:$PATH
 
 ## broc配置
 <span id="broc配置文件"> </span>

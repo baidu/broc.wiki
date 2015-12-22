@@ -71,32 +71,31 @@ broc内置对protobuf的支持，将proto文件编译成静态库.a文件一步�
 Linux
 
 ## 工具要求
-* **Python**
+* **Python**<br\>
 版本 >= 2.6.6, 建议使用2.7版本
-
-* **git**
+* **git**<br\>
 版本 >= 2.1.2
-
-* **svn**
+* **svn**<br\>
 版本 >= 1.7
-
-* **gcc/g++**
-broc使用g++/gcc完成编译
+* **gcc/g++**<br\>
+broc使用g++/gcc进行编译，需要事先安装好
+* **protobuf**<br\>
+broc使用了protobuf，自带了protobuf的安装包
 
 ## 安装
-* **下载代码**
+* **下载代码**<br\>
 git clone https://github.com/baidu/broc.git
 
-* **安装protobuf** 
-进入到tools目录执行sh install protobuf， protobuf被安装在$HOME/protobuf目录下
+* **安装protobuf**<br\> 
+进入到tools目录执行sh install protobuf, protobuf被安装在$HOME/protobuf目录下
 
-* **处理proto文件** 
+* **处理proto文件**<br\> 
 进入到tools目录下面执行sh install proto, 生成broc自用的py文件
 
-* **设置PATH**
+* **设置PATH**<br\>
 将broc的client目录设置到PATH中， 例如：export PATH=$HOME/broc/client:$PATH
 
-## broc配置
+##broc配置
 <span id="broc配置文件"> </span>
 broc安装完后，执行broc命令可以生成broc的配置文件，b配置文件位于用户的$HOME目录下:~/.broc.rc
 配置文件内容:

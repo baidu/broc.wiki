@@ -97,7 +97,7 @@ git clone https://github.com/baidu/broc.git baidu/broc
 
 ##broc配置
 <span id="broc配置文件"> </span>
-broc安装完后，执行broc命令可以生成broc的配置文件，b配置文件位于用户的$HOME目录下:~/.broc.rc
+broc安装完后，执行broc命令可以生成broc的配置文件，配置文件位于用户的$HOME目录下:~/.broc.rc
 配置文件内容:
 > *[repo]
 <br/>

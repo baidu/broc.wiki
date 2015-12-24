@@ -84,7 +84,7 @@ broc使用了protobuf，自带了protobuf的安装包
 
 ## 安装
 * **下载代码**<br\>
-git clone https://github.com/baidu/broc.git
+git clone https://github.com/baidu/broc.git baidu/broc
 
 * **安装protobuf**<br\> 
 进入到tools目录执行sh install protobuf, protobuf被安装在$HOME/protobuf目录下

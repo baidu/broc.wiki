@@ -368,10 +368,11 @@ CONFIGS("et/tools/ps@v1.0.0@tag")
 #开发相关
 TODO 代码上传后增加文档连接
 ##流程图
+![流程图](https://github.com/baidu/broc/blob/master/doc/flowchart.jpg)
 ##时序图
-[时序图][sequence_diagram]
+![时序图](https://github.com/baidu/broc/blob/master/doc/sequence_diagram.jpg)
 ##缓存依赖关系图
-
+![依赖关系图](https://github.com/baidu/broc/blob/master/doc/dependent_relationship.jpg)
 [broc配置文件]:https://github.com/baidu/broc/wiki/broc-tutorial#broc%E9%85%8D%E7%BD%AE
 [流程图]:***
 [sequence_diagram]:https://github.com/baidu/broc/blob/master/doc/sequence_diagram.jpg

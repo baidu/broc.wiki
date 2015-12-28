@@ -13,7 +13,7 @@ broc基于源代码依赖完成软件的构建，而构建需要满足相关的�
 每个模块，在开发中会又分为不同的分支和tag，因此又会创建trunk，branches，tags三个目录加以区分，在这种情况下需要对模块的url做统一的规定，只有这样broc才能确定依赖模块的版本以及对应URL，进一步完成依赖模块的下载和编译。
 
 **SVN URL由四部分组成：域名/产品线目录/目录类型/模块名(分支名|tag名)**
-**域名**：SVN服务器域名地址，例如：https://svn.baidu.com， 
+**域名**：SVN服务器域名地址，例如：https://github.com， 
 **产品线目录**：一个产品线对应一个产品代码的根目录，产品线根目录下包含了各模块的代码。例如：et/tools
 **目录类型**：目录划分为trunk, branches和tags，分别对应模块的主干、分支和TAG
 **模块名|分支名|TAG名**：分别指代在三种模块类型下模块的名称
@@ -22,7 +22,7 @@ broc基于源代码依赖完成软件的构建，而构建需要满足相关的�
 
 **产品线et/tools的代码目录结构**
 ```
-https://svn.baidu.com/et/tools
+https://github.comet/tools
                            ├── branches
                            │   ├── agile/agile_1-0-0-0_BRANCH
                            │   └── agile/agile_1-0-1-0_BRANCH
@@ -41,8 +41,8 @@ https://svn.baidu.com/et/tools
 ###trunk url
 svn url = 域名/产品线目录/目录类型/模块名
 ```
-例子：https://svn.baidu.com/et/tools/trunk/buildcloud
-域名 = https://svn.baidu.com
+例子：https://github.comet/tools/trunk/buildcloud
+域名 = https://github.com
 产品名 = et/tools
 目录类型 = trunk
 模块名 = buildcloud
@@ -52,8 +52,8 @@ svn url = 域名/产品线目录/目录类型/模块名
 svn url = 域名/产品线目录/目录类型/模块名/分支名
 分支命名格式："模块名_分支名_BRANCH", 分支名可以是任意字符串, "BRANCH"可通过[broc配置文件][broc配置文件]中配置项svn_postfix_branch进行更改
 ```
-例子：https://svn.baidu.com/et/tools/branches/buildcloud/buildcloud_1-0-0_BRANCH
-域名 = https://svn.baidu.com
+例子：https://github.com/et/tools/branches/buildcloud/buildcloud_1-0-0_BRANCH
+域名 = https://github.com
 产品线目录 = et/tools
 目录类型 = branches
 模块名 = buildcloud
@@ -65,8 +65,8 @@ SVN URL = 域名/产品线目录/目录类型/模块名/tag 名
 tag命名格式："模块名_版本号_PD_BL", "PD_BL"是PRODUCT_BASELINE的缩写，可以通过[broc配置文件][broc配置文件]中配置项svn_postfix_tag进行更改。 
 **版本号的形式和位数不做限制，但是要求版本号能按照字典序进行大小比较。**
 ```
-例子：https://svn.baidu.com/et/tools/tags/buildcloud/buildcloud_1-0-0-0_PD_BL
-域名 = https://svn.baidu.com
+例子：https://github.com/et/tools/tags/buildcloud/buildcloud_1-0-0-0_PD_BL
+域名 = https://github.com
 产品线目录 = et/tools
 目录类型 = tags
 模块名 = buildcloud
@@ -155,30 +155,30 @@ workspace目录是broc的工作目录，主模块和依赖模块的检出目录�
 
 #####trunk示例
 ```
-模块：https://svn.baidu.com/et/tools/trunk/buildcloud
+模块：https://github.com/et/tools/trunk/buildcloud
 workspace: /home/broc/workspace,
 代码检出目录为et/tools/buildcloud
-执行如下命令完成代码检出：cd /home/broc/workspace && svn checkout https://svn.baidu.com/et/tools/trunk/buildcloud et/tools/buildcloud
+执行如下命令完成代码检出：cd /home/broc/workspace && svn checkout https://github.com/et/tools/trunk/buildcloud et/tools/buildcloud
 ```
 
 #####branch示例
 ```
-模块: https://svn.baidu.com/et/tools/branches/buildcloud_1-0-0_BRANCH
+模块: https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH
 workspace : /home/broc/workspace
 检出目录：et/tools/buildcloud
-检出命令：cd /home/broc/workspace && svn checkout https://svn.baidu.com/et/tools/branches/buildcloud_1-0-0_BRANCH et/tools/buildcloud
-说明：根据SVN URL的可以推断出代码检出目录，忽略域名https://svn.baidu.com和关键字branches, 保留分支名中的模块名
-https://svn.baidu.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/buildcloud
+检出命令：cd /home/broc/workspace && svn checkout https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH et/tools/buildcloud
+说明：根据SVN URL的可以推断出代码检出目录，忽略域名https://github.com和关键字branches, 保留分支名中的模块名
+https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/buildcloud
 ```
 
 #####tag示例
 ```
-模块: https://svn.baidu.com/et/tools/tags/buildcloud_1-0-0-0_PD_BL
+模块: https://github.com/et/tools/tags/buildcloud_1-0-0-0_PD_BL
 workspace : /home/broc/workspace
 检出目录：et/tools/buildcloud
-检出命令：cd /home/broc/workspace && svn checkout https://svn.baidu.com/et/tools/tags/buildcloud_1-0-0_PD_BL et/tools/buildcloud
-说明：根据SVN URL的可以推断出代码检出目录， 忽略域名https://svn.baidu.com和关键字tags, 保留tag名中的模块名buildcloud
-https://svn.baidu.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/buildcloud
+检出命令：cd /home/broc/workspace && svn checkout https://github.com/et/tools/tags/buildcloud_1-0-0_PD_BL et/tools/buildcloud
+说明：根据SVN URL的可以推断出代码检出目录， 忽略域名https://github.com和关键字tags, 保留tag名中的模块名buildcloud
+https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/buildcloud
 ```
 
 ####git示例
@@ -207,8 +207,8 @@ broc的编译结果都存放在$WORKSPACE/broc_out目录下，该目录称之为
 
 **SVN示例**
 ```
-buildcloud svn url: https://svn.baidu.com/et/tools/trunk/buildcloud
-agile svn url: https://svn.baidu.com/et/tools/tags/agile_1-0-0-0_PD_BL
+buildcloud svn url: https://github.com/et/tools/trunk/buildcloud
+agile svn url: https://github.com/et/tools/tags/agile_1-0-0-0_PD_BL
 workspace: /home/broc/workspace
 产出根目录$OUT_ROOT: /home/broc/workspace/broc_out
 buildcloud代码检出目录: /home/broc/workspace/et/tools/buildcloud,
@@ -263,8 +263,8 @@ Libs("/opt/protobuf/lib/libprotobuf.a","$OUT_ROOT/et/tools/app/output/lib/libPer
 ##PROTO文件
 在broc处理完proto文件后，其pb.cc和pb.h在对应的产出目录下, 举例如下：
 * workspace为/home/broc/worksapce
-* 模块的SVN URL https://svn.baidu.com/et/tools/trunk/agile
-* proto文件对应的URL为：https://svn.baidu.com/et/tools/trunk/agile/proto
+* 模块的SVN URL https://github.com/et/tools/trunk/agile
+* proto文件对应的URL为：https://github.com/et/tools/trunk/agile/proto
 * proto文件对应的目录为：/home/broc/worksapce/et/tools/agile/proto
 * proto文件生成的头文件和源文件目录为：/home/broc/workspace/broc_out/et/tools/agile/proto
 

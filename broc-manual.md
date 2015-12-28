@@ -24,40 +24,40 @@ broc基于源代码依赖完成软件的构建，而构建需要满足相关的�
 ```
 https://github.comet/tools
                            ├── branches
-                           │   ├── agile/agile_1-0-0-0_BRANCH
-                           │   └── agile/agile_1-0-1-0_BRANCH
-                           |   └── buildcloud/buildcloud_1-0-0-0_BRANCH
-                           |   └── buildcloud/buildcloud_1-0-1-0_BRANCH
+                           │   ├── bar/bar_1-0-0-0_BRANCH
+                           │   └── bar/bar_1-0-1-0_BRANCH
+                           |   └── foo/foo_1-0-0-0_BRANCH
+                           |   └── foo/foo_1-0-1-0_BRANCH
                            ├── tags
-                           │   ├── agile/agile_1-0-0-0_PD_BL
-                           │   └── buildcloud/buildcloud_1-0-0-0_PD_BL
-                           │   └── buildcloud/buildcloud_1-0-0-1_PD_BL
+                           │   ├── bar/bar_1-0-0-0_PD_BL
+                           │   └── foo/foo_1-0-0-0_PD_BL
+                           │   └── foo/foo_1-0-0-1_PD_BL
                            └── trunk
-                               ├── agile
-                               └── buildcloud
+                               ├── bar
+                               └── foo
 ```
 
 下面分trunk, branch和tag三种情况进行说明。
 ###trunk url
 svn url = 域名/产品线目录/目录类型/模块名
 ```
-例子：https://github.comet/tools/trunk/buildcloud
+例子：https://github.comet/tools/trunk/foo
 域名 = https://github.com
 产品名 = et/tools
 目录类型 = trunk
-模块名 = buildcloud
+模块名 = foo
 ```
 
 ###branch url
 svn url = 域名/产品线目录/目录类型/模块名/分支名
 分支命名格式："模块名_分支名_BRANCH", 分支名可以是任意字符串, "BRANCH"可通过[broc配置文件][broc配置文件]中配置项svn_postfix_branch进行更改
 ```
-例子：https://github.com/et/tools/branches/buildcloud/buildcloud_1-0-0_BRANCH
+例子：https://github.com/et/tools/branches/foo/foo_1-0-0_BRANCH
 域名 = https://github.com
 产品线目录 = et/tools
 目录类型 = branches
-模块名 = buildcloud
-分支 = buildcloud_1-0-0_BRANCH
+模块名 = foo
+分支 = foo_1-0-0_BRANCH
 ```
 
 ###tag url
@@ -65,12 +65,12 @@ SVN URL = 域名/产品线目录/目录类型/模块名/tag 名
 tag命名格式："模块名_版本号_PD_BL", "PD_BL"是PRODUCT_BASELINE的缩写，可以通过[broc配置文件][broc配置文件]中配置项svn_postfix_tag进行更改。 
 **版本号的形式和位数不做限制，但是要求版本号能按照字典序进行大小比较。**
 ```
-例子：https://github.com/et/tools/tags/buildcloud/buildcloud_1-0-0-0_PD_BL
+例子：https://github.com/et/tools/tags/foo/foo_1-0-0-0_PD_BL
 域名 = https://github.com
 产品线目录 = et/tools
 目录类型 = tags
-模块名 = buildcloud
-tag名 = buildcloud_1-0-0-0_PD_BL
+模块名 = foo
+tag名 = foo_1-0-0-0_PD_BL
 版本号 = 1-0-0-0 
 ```
 
@@ -78,7 +78,7 @@ tag名 = buildcloud_1-0-0-0_PD_BL
 Git与SVN不同的地方在于，同一个模块的主干、分支和TAG的URL地址是一样的，这一点使得Git的路径划分就要比SVN简单得多。
 假设：
 >产品线et/tools的git服务器域名https://github.com， 
->该产品线下包含了两个模块agile和buildcloud。
+>该产品线下包含了两个模块bar和foo。
 
 ###Repository
 broc推荐使用一个模块一个repository的模式, repository的命名形式为："产品线名称/模块名称"。
@@ -86,15 +86,15 @@ broc推荐使用一个模块一个repository的模式, repository的命名形式
 ###repo url
 模块git url = 域名/repository名
 ```
-示例：https://github.com/et/tools/buildcloud
+示例：https://github.com/et/tools/foo
 域名：https://github.com
-repository:  et/tools/buildcloud
+repository:  et/tools/foo
 ```
 
 ```
-示例：https://github.com/et/tools/buildcloud
+示例：https://github.com/et/tools/foo
 域名：https://github.com
-repository:  et/tools/buildcloud
+repository:  et/tools/foo
 ```
 
 ###tag名
@@ -155,38 +155,38 @@ workspace目录是broc的工作目录，主模块和依赖模块的检出目录�
 
 #####trunk示例
 ```
-模块：https://github.com/et/tools/trunk/buildcloud
+模块：https://github.com/et/tools/trunk/foo
 workspace: /home/broc/workspace,
-代码检出目录为et/tools/buildcloud
-执行如下命令完成代码检出：cd /home/broc/workspace && svn checkout https://github.com/et/tools/trunk/buildcloud et/tools/buildcloud
+代码检出目录为et/tools/foo
+执行如下命令完成代码检出：cd /home/broc/workspace && svn checkout https://github.com/et/tools/trunk/foo et/tools/foo
 ```
 
 #####branch示例
 ```
-模块: https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH
+模块: https://github.com/et/tools/branches/foo_1-0-0_BRANCH
 workspace : /home/broc/workspace
-检出目录：et/tools/buildcloud
-检出命令：cd /home/broc/workspace && svn checkout https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH et/tools/buildcloud
+检出目录：et/tools/foo
+检出命令：cd /home/broc/workspace && svn checkout https://github.com/et/tools/branches/foo_1-0-0_BRANCH et/tools/foo
 说明：根据SVN URL的可以推断出代码检出目录，忽略域名https://github.com和关键字branches, 保留分支名中的模块名
-https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/buildcloud
+https://github.com/et/tools/branches/foo_1-0-0_BRANCH  --->  et/tools/foo
 ```
 
 #####tag示例
 ```
-模块: https://github.com/et/tools/tags/buildcloud_1-0-0-0_PD_BL
+模块: https://github.com/et/tools/tags/foo_1-0-0-0_PD_BL
 workspace : /home/broc/workspace
-检出目录：et/tools/buildcloud
-检出命令：cd /home/broc/workspace && svn checkout https://github.com/et/tools/tags/buildcloud_1-0-0_PD_BL et/tools/buildcloud
-说明：根据SVN URL的可以推断出代码检出目录， 忽略域名https://github.com和关键字tags, 保留tag名中的模块名buildcloud
-https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/buildcloud
+检出目录：et/tools/foo
+检出命令：cd /home/broc/workspace && svn checkout https://github.com/et/tools/tags/foo_1-0-0_PD_BL et/tools/foo
+说明：根据SVN URL的可以推断出代码检出目录， 忽略域名https://github.com和关键字tags, 保留tag名中的模块名foo
+https://github.com/et/tools/branches/foo_1-0-0_BRANCH  --->  et/tools/foo
 ```
 
 ####git示例
 ```
-模块：https://github.com/et/tools/buildcloud
+模块：https://github.com/et/tools/foo
 workspace: /home/broc/workspace
-检出目录：et/tools/buildcloud
-检出命令：cd /home/broc/workspace && git clone https://github.com/et/tools/buildcloud et/tools/buildcloud
+检出目录：et/tools/foo
+检出命令：cd /home/broc/workspace && git clone https://github.com/et/tools/foo et/tools/foo
 ```
 
 ##产出目录
@@ -198,7 +198,7 @@ broc的编译结果都存放在$WORKSPACE/broc_out目录下，该目录称之为
               |-- broc_out #产出根目录，BROC文件中使用$OUT_ROOT表示该目录
               |   |-- et
               |   |   |-- tools
-              |   |   |   |-- buildcloud       
+              |   |   |   |-- foo       
               |   |   |   |   |-- output #模块产出目录,BROC文件中使用$OUT表示该目录
               |   |   |   |       |-- bin    # 执行文件目录
               |   |   |   |       |-- lib    # .a 文件目录
@@ -207,26 +207,26 @@ broc的编译结果都存放在$WORKSPACE/broc_out目录下，该目录称之为
 
 **SVN示例**
 ```
-buildcloud svn url: https://github.com/et/tools/trunk/buildcloud
-agile svn url: https://github.com/et/tools/tags/agile_1-0-0-0_PD_BL
+foo svn url: https://github.com/et/tools/trunk/foo
+bar svn url: https://github.com/et/tools/tags/bar_1-0-0-0_PD_BL
 workspace: /home/broc/workspace
 产出根目录$OUT_ROOT: /home/broc/workspace/broc_out
-buildcloud代码检出目录: /home/broc/workspace/et/tools/buildcloud,
-buildcloud产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/buildcloud/output
-agile代码检出目录: /home/broc/workspace/et/tools/agile，
-agile产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/agile/output
+foo代码检出目录: /home/broc/workspace/et/tools/foo,
+foo产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/foo/output
+bar代码检出目录: /home/broc/workspace/et/tools/bar，
+bar产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/bar/output
 ```
 
 **GIT示例**
 ```
-buildcloud git url: https://github.com/et/tools/buildcloud
-agile git url: https://github.com/et/tools/agile
+foo git url: https://github.com/et/tools/foo
+bar git url: https://github.com/et/tools/bar
 workspace : /home/broc/worksapce
 产出根目录$OUT_ROOT: /home/broc/workspace/broc_out
-buildcloud代码检出目录: /home/broc/workspace/buildcloud, 
-buildcloud产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/buildcloud/output
-agile代码检出目录: /home/broc/workspace/et/tools/agile，
-agile产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/et/tools/agile/output
+foo代码检出目录: /home/broc/workspace/foo, 
+foo产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/foo/output
+bar代码检出目录: /home/broc/workspace/et/tools/bar，
+bar产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/et/tools/bar/output
 ```
 
 ##头文件搜索路径
@@ -236,11 +236,11 @@ broc默认的头文件路径包含：
 * **proto文件的产出目录** 仅在标签PROTO_LIBRARY标签中默认添加该目录
 
 建议在include头文件时，包含头文件的检出路径信息，这样不需要再额外指定头文件的搜索路径。
-例如包含头文件util.h, 该文件检出路径为et/tools/agile/include/util.h, 建议这样包含：
+例如包含头文件util.h, 该文件检出路径为et/tools/bar/include/util.h, 建议这样包含：
 ```
-#include "et/tools/agile/include/util.h"
+#include "et/tools/bar/include/util.h"
 ```
-在workspace下恰好能找到文件et/tools/agile/include/util.h
+在workspace下恰好能找到文件et/tools/bar/include/util.h
 
 头文件搜索路径只包含workspace和产出根目录，这样头文件搜索路径数量少，搜索变得简单有效，而且能避免头文件同名导致包含错误的情况发生。
 如果默认的头文件搜索路径不能满足要求，可以使用全局标签INCLUDE或include手动添加头文件搜索路径。
@@ -263,19 +263,19 @@ Libs("/opt/protobuf/lib/libprotobuf.a","$OUT_ROOT/et/tools/app/output/lib/libPer
 ##PROTO文件
 在broc处理完proto文件后，其pb.cc和pb.h在对应的产出目录下, 举例如下：
 * workspace为/home/broc/worksapce
-* 模块的SVN URL https://github.com/et/tools/trunk/agile
-* proto文件对应的URL为：https://github.com/et/tools/trunk/agile/proto
-* proto文件对应的目录为：/home/broc/worksapce/et/tools/agile/proto
-* proto文件生成的头文件和源文件目录为：/home/broc/workspace/broc_out/et/tools/agile/proto
+* 模块的SVN URL https://github.com/et/tools/trunk/bar
+* proto文件对应的URL为：https://github.com/et/tools/trunk/bar/proto
+* proto文件对应的目录为：/home/broc/worksapce/et/tools/bar/proto
+* proto文件生成的头文件和源文件目录为：/home/broc/workspace/broc_out/et/tools/bar/proto
 
 可以看到proto的结果文件目录与proto文件目录是相互对应的，在workspace下，proto文件目录与结果文件目录只相差一个产出根目录broc_out
 
 使用proto的头文件时，建议：
-* include头文件时，使用头文件的产出路径，例如#include "et/tools/agile/proto/test.pb.h"
+* include头文件时，使用头文件的产出路径，例如#include "et/tools/bar/proto/test.pb.h"
 * 如果直接使用头文件名，即#include "test.pb.h"时，需要在头文件搜索路径中添加proto文件的检出目录
 ```
-INCLUDE("et/tools/agile/proto")  #全局
-Include("et/tools/agile/proto")  #局部
+INCLUDE("et/tools/bar/proto")  #全局
+Include("et/tools/bar/proto")  #局部
 ```
 
 在PROTO_LIBRARY中使用Include添加的头文件搜索路径，同时也被用于protoc命令的--proto-path参数。
@@ -332,9 +332,9 @@ CONFIGS("ub@v1.0.0@tag")                     # 依赖tag v1.0.0的代码, "@tag"
 ##依赖打平
 ### 打平原则
 * **一级依赖和二级依赖存在版本冲突，以一级依赖的版本为准**
-例如：buildcloud模块指定的一级依赖模块ub版本为1.0.0.0，而它又有二级依赖ub模块版本为1.0.1.0。此时以一级依赖的版本为准，即使用ub的1.0.0.0版本。
+例如：foo模块指定的一级依赖模块ub版本为1.0.0.0，而它又有二级依赖ub模块版本为1.0.1.0。此时以一级依赖的版本为准，即使用ub的1.0.0.0版本。
 * **二级依赖之间存在多个TAG，以较高的版本为准**
-例如：buildcloud模块的二级依赖中同时有ub模块的1.0.0.0和1.0.1.0版本。此时以高版本为准，即使用ub的1.0.1.0版本。
+例如：foo模块的二级依赖中同时有ub模块的1.0.0.0和1.0.1.0版本。此时以高版本为准，即使用ub的1.0.1.0版本。
 
 ###版本高低判断标准
 * **SVN管理的模块** 

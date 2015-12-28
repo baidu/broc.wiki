@@ -101,7 +101,7 @@ broc安装完后，执行broc命令可以生成broc的配置文件，配置文�
 配置文件内容:
 > *[repo]
 <br/>
-> svn_repo_domain = https://svn.baidu.com
+> svn_repo_domain = https://github.com
 <br/>
 > git_repo_domain = https://github.com
 <br/>
@@ -138,12 +138,12 @@ SVN管理的依赖模块版本的对比是通过模块的svn url来完成的，�
 
 ### SVN中代码的检出路径
 模块app存在trunk，branch和tag, 其SVN路径分别为：
-* http://svn.baidu.com/zeus/et/tools/trunk/app
-* http://svn.baidu.com/zeus/et/tools/branches/app/app_1-3-5_BRANCH
-* http://svn.baidu.com/zeus/et/tools/tags/app/app_1-3-5-1_PD_BL
+* https://github.com/zeus/et/tools/trunk/app
+* http://github.com/zeus/et/tools/branches/app/app_1-3-5_BRANCH
+* http://github.com/zeus/et/tools/tags/app/app_1-3-5-1_PD_BL
 
 在以上url中：
-*http://svn.baidu.com是svn服务器域名*
+*http://github.com是svn服务器域名*
 *zeus/et/tools是产品线名*
 *trunk, branches, tags分别表示对应的URL地址是模块的主干、分支和TAG*
 *app是模块名称*
@@ -151,9 +151,9 @@ SVN管理的依赖模块版本的对比是通过模块的svn url来完成的，�
 *app_1-3-5_PD_BL是TAG名*
 
 在checkout app时，本地的检出路径为**zeus/et/tools/app**，检出路径中保留产品线、模块等相关信息。检出命令分别为：
-* svn checkout http://svn.baidu.com/zeus/et/tools/trunk/app zeus/et/tools/app
-* svn checkout http://svn.baidu.com/zeus/et/tools/branches/app/app_1-3-5_BRANCH zeus/et/tools/app
-* svn chekcout http://svn.baidu.com/zeus/et/tools/tags/app/app_1-3-5-1_PD_BL zeus/et/tools/app
+* svn checkout http://github.com/zeus/et/tools/trunk/app zeus/et/tools/app
+* svn checkout http://github.com/zeus/et/tools/branches/app/app_1-3-5_BRANCH zeus/et/tools/app
+* svn chekcout http://github.com/zeus/et/tools/tags/app/app_1-3-5-1_PD_BL zeus/et/tools/app
 
 ### GIT中代码的检出路径
 broc推荐使用一个模块一个repo的模式，例如
@@ -305,11 +305,11 @@ BROC文件所在目录为/home/broc/test，BROC文件中Sources("src/*.cpp")， 
 ```
 
 ## 场景2 如何生成可执行文件或静态库
-我们创建一个演示模块app，模块的SVN路径为：http://svn.baidu.com/zeus/et/tools/trunk/app 
-url中域名为http://svn.baidu.com/zeus, 
+我们创建一个演示模块app，模块的SVN路径为：http://https://github.com/zeus/et/tools/trunk/app 
+url中域名为http://https://github.com/zeus, 
 模块的检出路径为et/tools/app， 
 假设workspace目录为 /home/broc/workspace
-checkout代码到本地：svn checkout http://svn.baidu.com/zeus/et/tools/trunk/app /home/broc/workspace/et/tools/app
+checkout代码到本地：svn checkout http://https://github.com/zeus/et/tools/trunk/app /home/broc/workspace/et/tools/app
 
 hello.cpp为
 ```c++
@@ -417,7 +417,7 @@ output
 
 ## 场景4 如何引入依赖模块
 在场景3的例子中，引入依赖模块ub来说明如何使用CONFIGS标签添加依赖库。
-ub的SVN URL地址为: http://svn.baidu.com/zeus/public/tags/ub/ub_1-2-46-0_PD_BL
+ub的SVN URL地址为: http://https://github.com/zeus/public/tags/ub/ub_1-2-46-0_PD_BL
 在app的BROC中使用CONFIGS标签添加依赖库ub，BROC文件如下：
 ```
 #edit-mode: -*- python -*-

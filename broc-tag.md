@@ -199,8 +199,8 @@
 **Libs(lib1, lib2, ...)**
 >**作用：** 指定依赖的库文件
 **参数：** 每个参数代表一个库文件, 参数必须是"$OUT_ROOT + 库文件全路径"的形式
-**举例：** Libs('\$OUT_ROOT/et/tools/agile/output/lib/libxbuiltin.a', '$OUT_ROOT/et/tools/agile/output/lib/libxbuiltin-ut-proto-lib.a')
->**说明：** 本模块只需指定一级依赖中的库文件。各依赖模块的BCLOUD文件中必须指定其所依赖的库文件。
+**举例：** Libs('\$OUT_ROOT/et/tools/bar/output/lib/libxbuiltin.a', '$OUT_ROOT/et/tools/bar/output/lib/libxbuiltin-ut-proto-lib.a')
+>**说明：** 本模块只需指定一级依赖中的库文件。各依赖模块的BROC文件中必须指定其所依赖的库文件。
 
 **Sources(src, Include(...), CppFlags(...), CFlags(...), CxxFlags(...))**
 >**作用：** 收集待编译的文件以及相关的编译参数

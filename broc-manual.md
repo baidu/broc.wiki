@@ -77,7 +77,7 @@ tag名 = buildcloud_1-0-0-0_PD_BL
 ##GIT URL
 Git与SVN不同的地方在于，同一个模块的主干、分支和TAG的URL地址是一样的，这一点使得Git的路径划分就要比SVN简单得多。
 假设：
->产品线et/tools的git服务器域名https://git.baidu.com， 
+>产品线et/tools的git服务器域名https://github.com， 
 >该产品线下包含了两个模块agile和buildcloud。
 
 ###Repository
@@ -86,14 +86,14 @@ broc推荐使用一个模块一个repository的模式, repository的命名形式
 ###repo url
 模块git url = 域名/repository名
 ```
-示例：https://git.baidu.com/et/tools/buildcloud
-域名：https://git.baidu.com
+示例：https://github.com/et/tools/buildcloud
+域名：https://github.com
 repository:  et/tools/buildcloud
 ```
 
 ```
-示例：https://git.baidu.com/et/tools/buildcloud
-域名：https://git.baidu.com
+示例：https://github.com/et/tools/buildcloud
+域名：https://github.com
 repository:  et/tools/buildcloud
 ```
 
@@ -183,10 +183,10 @@ https://github.com/et/tools/branches/buildcloud_1-0-0_BRANCH  --->  et/tools/bui
 
 ####git示例
 ```
-模块：https://git.baidu.com/et/tools/buildcloud
+模块：https://github.com/et/tools/buildcloud
 workspace: /home/broc/workspace
 检出目录：et/tools/buildcloud
-检出命令：cd /home/broc/workspace && git clone https://git.baidu.com/et/tools/buildcloud et/tools/buildcloud
+检出命令：cd /home/broc/workspace && git clone https://github.com/et/tools/buildcloud et/tools/buildcloud
 ```
 
 ##产出目录
@@ -219,8 +219,8 @@ agile产出目录$OUT为: /home/broc/workspace/broc_out/et/tools/agile/output
 
 **GIT示例**
 ```
-buildcloud git url: https://git.baidu.com/et/tools/buildcloud
-agile git url: https://git.baidu.com/et/tools/agile
+buildcloud git url: https://github.com/et/tools/buildcloud
+agile git url: https://github.com/et/tools/agile
 workspace : /home/broc/worksapce
 产出根目录$OUT_ROOT: /home/broc/workspace/broc_out
 buildcloud代码检出目录: /home/broc/workspace/buildcloud, 

@@ -72,8 +72,8 @@
 ##编译参数相关
 **INCLUDE("path1 path2 ...")**
 >**作用：**设置全局头文件检索目录，影响本模块中所有Source对象。
-**参数：**字符串类型，多个目录之间空格分割，路径之前不添加参数I，如需要添加其他模块的路径，paths取值应该是以$WORKSPACE开头的绝对路径；
-**举例：**INCLUDE("./include ./ ") INCLUDE("$WORKSPACE/app/ecom/foo/include") 
+**参数：**字符串类型，多个目录之间空格分割，路径之前不添加参数I，如需要添加其他模块的路径，paths取值应该是以$WORKSPACE或者$OUT_ROOT开头的绝对路径；
+**举例：**INCLUDE("./include ./ ") INCLUDE("$WORKSPACE/app/ecom/foo/include") INCLUDE("$OUT_ROOT/app/ecom/foo/include")
 >**说明：**默认的头文件搜索路径包含: $WORKSPACE, $OUT_ROOT，推荐使用#include "a/b/c/file.h"的方式引入头文件, a/b/c为模块的检出路径.
 多个INCLUDE标签指定的头文件搜索路径会累加到一起
 
@@ -173,8 +173,11 @@
 #局部标签
 **Include(incpath)**
 >**作用：**指定局部的头文件搜索路径
-**参数：** 以空格分隔的多个路径,替代全局设置
->**举例：** Include('./ ./include')
+**参数：**字符串类型，多个目录之间空格分割，路径之前不添加参数I，如需要添加其他模块的路径，paths取值应该是以$WORKSPACE或者$OUT_ROOT开头的绝对路径；
+**举例：**Include("./include ./ ") Include("$WORKSPACE/app/ecom/foo/include") Include("$OUT_ROOT/app/ecom/foo/include")
+>**说明：**默认的头文件搜索路径包含: $WORKSPACE, $OUT_ROOT，推荐使用#include "a/b/c/file.h"的方式引入头文件, a/b/c为模块的检出路径.
+
+
 
 **LdFlags(debug_flags, release_flags)**
 >**作用：**生成链接参数，取代全局的链接参数
